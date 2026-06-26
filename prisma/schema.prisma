@@ -1,0 +1,85 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  ADMIN
+  RECEPTIONIST
+}
+
+enum RoomStatus {
+  CLEAN
+  OCCUPIED
+  MAINTENANCE
+}
+
+enum ReservationStatus {
+  BOOKED
+  CHECKED_IN
+  CHECKED_OUT
+  CANCELLED
+}
+
+model Staff {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  role         Role     @default(RECEPTIONIST)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model RoomType {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  basePrice Decimal
+  capacity  Int
+  rooms     Room[]
+}
+
+model Room {
+  id           String        @id @default(cuid())
+  number       String        @unique
+  roomTypeId   String
+  roomType     RoomType      @relation(fields: [roomTypeId], references: [id])
+  status       RoomStatus    @default(CLEAN)
+  reservations Reservation[]
+}
+
+model Guest {
+  id           String        @id @default(cuid())
+  name         String
+  email        String?
+  phone        String?
+  reservations Reservation[]
+}
+
+model Reservation {
+  id        String            @id @default(cuid())
+  guestId   String
+  guest     Guest             @relation(fields: [guestId], references: [id])
+  roomId    String
+  room      Room              @relation(fields: [roomId], references: [id])
+  checkIn   DateTime
+  checkOut  DateTime
+  status    ReservationStatus @default(BOOKED)
+  invoice   Invoice?
+  createdAt DateTime          @default(now())
+  updatedAt DateTime          @updatedAt
+}
+
+model Invoice {
+  id            String      @id @default(cuid())
+  reservationId String      @unique
+  reservation   Reservation @relation(fields: [reservationId], references: [id])
+  amount        Decimal
+  paid          Boolean     @default(false)
+  lines         Json
+  createdAt     DateTime    @default(now())
+}
