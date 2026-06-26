@@ -1,5 +1,7 @@
 import { db } from "@/lib/db";
-import { input, btn, th, td } from "@/lib/ui";
+import { cn } from "@/lib/utils";
+import { input, btn, panel, label, th, td } from "@/lib/ui";
+import { PageHeader } from "@/components/page-header";
 import { createGuest } from "./actions";
 
 export default async function GuestsPage() {
@@ -7,51 +9,53 @@ export default async function GuestsPage() {
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold">Guests</h1>
+      <PageHeader eyebrow="Directory" title="Guests" />
 
-      <form action={createGuest} className="mt-4 flex items-end gap-2">
-        <label className="flex flex-col text-xs text-gray-500">
-          Name
+      <form action={createGuest} className={cn(panel, "mb-8 flex flex-wrap items-end gap-4 p-5")}>
+        <div className="w-56">
+          <div className={label}>Name</div>
           <input name="name" required className={input} placeholder="Full name" />
-        </label>
-        <label className="flex flex-col text-xs text-gray-500">
-          Email
+        </div>
+        <div className="w-56">
+          <div className={label}>Email</div>
           <input name="email" type="email" className={input} placeholder="optional" />
-        </label>
-        <label className="flex flex-col text-xs text-gray-500">
-          Phone
+        </div>
+        <div className="w-44">
+          <div className={label}>Phone</div>
           <input name="phone" className={input} placeholder="optional" />
-        </label>
+        </div>
         <button type="submit" className={btn}>
           Add guest
         </button>
       </form>
 
-      <table className="mt-6 w-full border-collapse">
-        <thead>
-          <tr>
-            <th className={th}>Name</th>
-            <th className={th}>Email</th>
-            <th className={th}>Phone</th>
-          </tr>
-        </thead>
-        <tbody>
-          {guests.map((g) => (
-            <tr key={g.id}>
-              <td className={td}>{g.name}</td>
-              <td className={td}>{g.email ?? "—"}</td>
-              <td className={td}>{g.phone ?? "—"}</td>
-            </tr>
-          ))}
-          {guests.length === 0 && (
+      <div className={cn(panel, "overflow-hidden")}>
+        <table className="w-full border-collapse">
+          <thead className="bg-paper/60">
             <tr>
-              <td className={td} colSpan={3}>
-                No guests yet.
-              </td>
+              <th className={th}>Name</th>
+              <th className={th}>Email</th>
+              <th className={th}>Phone</th>
             </tr>
-          )}
-        </tbody>
-      </table>
+          </thead>
+          <tbody>
+            {guests.map((g) => (
+              <tr key={g.id}>
+                <td className={cn(td, "font-medium")}>{g.name}</td>
+                <td className={cn(td, "text-ink-soft")}>{g.email ?? "—"}</td>
+                <td className={cn(td, "font-mono tabular-nums text-ink-soft")}>{g.phone ?? "—"}</td>
+              </tr>
+            ))}
+            {guests.length === 0 && (
+              <tr>
+                <td className={cn(td, "text-ink-soft")} colSpan={3}>
+                  No guests yet. Add your first above.
+                </td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </div>
     </div>
   );
 }

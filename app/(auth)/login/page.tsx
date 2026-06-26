@@ -1,4 +1,5 @@
 import { signIn } from "@/lib/auth";
+import { input, btn, label } from "@/lib/ui";
 
 export default function LoginPage() {
   async function login(formData: FormData) {
@@ -11,13 +12,33 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center">
-      <form action={login} className="flex w-80 flex-col gap-3 rounded-lg border p-6">
-        <h1 className="text-xl font-semibold">HMS Staff Login</h1>
-        <input name="email" type="email" placeholder="Email" required className="rounded border p-2" />
-        <input name="password" type="password" placeholder="Password" required className="rounded border p-2" />
-        <button type="submit" className="rounded bg-black p-2 text-white">Sign in</button>
-      </form>
+    <main className="flex min-h-screen items-center justify-center bg-ink px-4">
+      <div className="w-full max-w-sm">
+        <div className="mb-8 text-center">
+          <div className="font-display text-4xl text-paper">Aster</div>
+          <div className="mt-1 text-[11px] uppercase tracking-[0.25em] text-brass-soft">
+            Front desk
+          </div>
+        </div>
+
+        <form action={login} className="rounded-2xl border border-paper/10 bg-surface p-7 shadow-xl">
+          <h1 className="font-display text-xl text-ink">Sign in</h1>
+          <p className="mt-1 text-sm text-ink-soft">Staff access only.</p>
+
+          <div className="mt-5">
+            <div className={label}>Email</div>
+            <input name="email" type="email" required className={input} placeholder="you@aster.test" />
+          </div>
+          <div className="mt-4">
+            <div className={label}>Password</div>
+            <input name="password" type="password" required className={input} placeholder="••••••••" />
+          </div>
+
+          <button type="submit" className={`${btn} mt-6 w-full`}>
+            Sign in
+          </button>
+        </form>
+      </div>
     </main>
   );
 }

@@ -1,8 +1,13 @@
-// Shared Tailwind class strings for the plain form/table elements used across
-// the dashboard modules. ponytail: constants over a component layer — these are
-// just styled native elements, no behavior to wrap.
-export const input = "rounded border px-2 py-1 text-sm";
-export const btn = "rounded bg-black px-3 py-1 text-sm text-white hover:bg-gray-800 disabled:opacity-50";
-export const btnGhost = "rounded border px-2 py-1 text-xs hover:bg-gray-100";
-export const th = "border-b px-3 py-2 text-left text-sm font-medium text-gray-500";
-export const td = "border-b px-3 py-2 text-sm";
+// Shared Tailwind class strings for the dashboard's plain form/table elements.
+// ponytail: constants over a component layer — styled native elements, no behavior.
+export const input =
+  "w-full rounded-md border border-line bg-surface px-3 py-2 text-sm text-ink shadow-sm placeholder:text-ink-soft/50 focus:border-brass";
+export const label = "mb-1 text-[11px] font-medium uppercase tracking-wider text-ink-soft";
+export const btn =
+  "inline-flex items-center justify-center rounded-md bg-ink px-4 py-2 text-sm font-medium text-paper transition-colors hover:bg-ink/90 disabled:opacity-50";
+export const btnGhost =
+  "inline-flex items-center gap-1 rounded-md border border-line bg-surface px-2.5 py-1.5 text-xs font-medium text-ink-soft transition-colors hover:border-ink/30 hover:text-ink";
+export const panel = "rounded-xl border border-line bg-surface shadow-sm";
+export const th =
+  "px-4 py-2.5 text-left text-[11px] font-medium uppercase tracking-wider text-ink-soft";
+export const td = "border-t border-line px-4 py-3 text-sm text-ink";

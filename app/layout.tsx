@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { Fraunces } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -10,13 +11,18 @@ const geistSans = localFont({
 });
 const geistMono = localFont({
   src: "./fonts/GeistMonoVF.woff",
-  variable: "--font-geist-mono",
+  variable: "--font-mono",
   weight: "100 900",
+});
+const fraunces = Fraunces({
+  subsets: ["latin"],
+  variable: "--font-display",
+  axes: ["opsz"],
 });
 
 export const metadata: Metadata = {
   title: "Hotel Management System",
-  description: "Staff-facing hotel management dashboard",
+  description: "Front-desk console for managing rooms, stays, and billing",
 };
 
 export default function RootLayout({
@@ -25,8 +31,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={cn("font-sans", geistSans.variable)}>
-      <body className={`${geistMono.variable} antialiased`}>{children}</body>
+    <html
+      lang="en"
+      className={cn(geistSans.variable, geistMono.variable, fraunces.variable)}
+    >
+      <body className="bg-paper font-sans text-ink antialiased">{children}</body>
     </html>
   );
 }
