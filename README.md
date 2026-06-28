@@ -17,7 +17,7 @@ Staff-facing hotel management dashboard. Next.js 14 fullstack, PostgreSQL + Pris
 6. `npm run db:seed`
 7. `npm run dev`
 
-## Login
+## Login (For test purpose)
 
 - Admin: `admin@hms.test` / `password123`
 - Receptionist: `recep@hms.test` / `password123`
